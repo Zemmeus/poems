@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Катюша — Стихи</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'serif': ['Cormorant Garamond', 'Georgia', 'serif'],
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            'cream': '#faf9f7',
+            'warm-gray': '#d4d0cb',
+            'soft-gold': '#c9b99a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* ===== Декоративный фон: звёздочки и пёрышки ===== */
+    .decorated-bg {
+      position: relative;
+      background-color: #faf9f7;
+    }
+    .decorated-bg::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url('bg-hearts.png');
+      background-size: 400px auto;
+      background-repeat: repeat;
+      background-position: center;
+      opacity: 0.6;
+    }
+
+    /* Все контент-блоки поверх фона */
+    .decorated-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== Hero / Титульный лист ===== */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Плавающие декоративные элементы на титульном листе */
+    .floating-star {
+      position: absolute;
+      opacity: 0.35;
+      animation: float-rotate 20s ease-in-out infinite;
+    }
+    .floating-feather {
+      position: absolute;
+      opacity: 0.45;
+      animation: float-sway 25s ease-in-out infinite;
+    }
+
+    @keyframes float-rotate {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-20px) rotate(5deg); }
+      50% { transform: translateY(-10px) rotate(-3deg); }
+      75% { transform: translateY(-25px) rotate(4deg); }
+    }
+    @keyframes float-sway {
+      0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+      25% { transform: translateX(15px) translateY(-20px) rotate(8deg); }
+      50% { transform: translateX(-10px) translateY(-35px) rotate(-5deg); }
+      75% { transform: translateX(20px) translateY(-15px) rotate(10deg); }
+    }
+
+    /* Анимация кнопки */
+    .btn-read {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-read::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .btn-read:hover::after {
+      transform: translateX(100%);
+    }
+    .btn-read:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Стих-разделитель */
+    .poem-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9b99a, transparent);
+      margin: 0 auto;
+    }
+
+    /* Плавный переход */
+    .hero-fade-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, #faf9f7);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="decorated-bg font-serif text-gray-800 antialiased">
+
+  <!-- ============ HERO / ТИТУЛЬНЫЙ ЛИСТ ============ -->
+  <section class="hero-section bg-gradient-to-b from-white/80 to-cream/90 backdrop-blur-sm" id="hero">
+    
+    <!-- Плавающие декоративные звёздочки (пятиконечные) -->
+    <svg class="floating-star" style="top:10%;left:8%;width:36px;height:36px" viewBox="0 0 20 20">
+      <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="#c9b99a"/>
+    </svg>
+    <svg class="floating-star" style="top:20%;right:12%;width:24px;height:24px;animation-delay:-5s" viewBox="0 0 20 20">
+      <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="#d4d0cb"/>
+    </svg>
+    <svg class="floating-star" style="top:65%;left:12%;width:20px;height:20px;animation-delay:-10s" viewBox="0 0 20 20">
+      <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="#d4d0cb"/>
+    </svg>
+    <svg class="floating-star" style="top:75%;right:18%;width:30px;height:30px;animation-delay:-15s" viewBox="0 0 20 20">
+      <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="#c9b99a"/>
+    </svg>
+    <!-- Плавающие пёрышки (крупные, заметные) -->
+    <svg class="floating-feather" style="top:22%;right:18%;width:140px;height:140px;animation-delay:-8s" viewBox="0 0 60 80">
+      <g opacity="0.4">
+        <path d="M45 5 C42 10 36 20 30 30 C24 40 18 52 14 65 C16 61 20 55 26 48 C22 55 19 62 16 70 C20 65 26 56 32 48 C28 54 25 59 22 64 C28 56 36 42 42 30 C46 22 48 12 45 5Z" fill="#b8b0a0" stroke="#a09888" stroke-width="0.8"/>
+        <path d="M45 5 C38 18 28 38 16 70" fill="none" stroke="#a09888" stroke-width="0.8"/>
+        <path d="M40 16 L32 26 M36 26 L28 36 M32 38 L24 50 M28 50 L22 60" fill="none" stroke="#b0a898" stroke-width="0.5"/>
+      </g>
+    </svg>
+    <svg class="floating-feather" style="top:48%;left:12%;width:120px;height:120px;animation-delay:-12s" viewBox="0 0 60 80">
+      <g opacity="0.35" transform="scale(-1,1) translate(-60,0)">
+        <path d="M45 5 C42 10 36 20 30 30 C24 40 18 52 14 65 C16 61 20 55 26 48 C22 55 19 62 16 70 C20 65 26 56 32 48 C28 54 25 59 22 64 C28 56 36 42 42 30 C46 22 48 12 45 5Z" fill="#c0b8a8" stroke="#a8a090" stroke-width="0.8"/>
+        <path d="M45 5 C38 18 28 38 16 70" fill="none" stroke="#a8a090" stroke-width="0.8"/>
+        <path d="M40 16 L32 26 M36 26 L28 36 M32 38 L24 50 M28 50 L22 60" fill="none" stroke="#b8b0a0" stroke-width="0.5"/>
+      </g>
+    </svg>
+    <svg class="floating-star" style="top:42%;left:82%;width:20px;height:20px;animation-delay:-3s" viewBox="0 0 20 20">
+      <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="#c0b8a8"/>
+    </svg>
+    <svg class="floating-feather" style="top:78%;right:6%;width:110px;height:110px;animation-delay:-18s" viewBox="0 0 60 80">
+      <g opacity="0.35" transform="rotate(20, 30, 40)">
+        <path d="M45 5 C42 10 36 20 30 30 C24 40 18 52 14 65 C16 61 20 55 26 48 C22 55 19 62 16 70 C20 65 26 56 32 48 C28 54 25 59 22 64 C28 56 36 42 42 30 C46 22 48 12 45 5Z" fill="#b8b0a0" stroke="#a09888" stroke-width="0.8"/>
+        <path d="M45 5 C38 18 28 38 16 70" fill="none" stroke="#a09888" stroke-width="0.8"/>
+        <path d="M40 16 L32 26 M36 26 L28 36 M32 38 L24 50 M28 50 L22 60" fill="none" stroke="#b0a898" stroke-width="0.5"/>
+      </g>
+    </svg>
+
+    <!-- Контент hero -->
+    <div class="text-center px-6 max-w-2xl mx-auto">
+      <div class="mb-8">
+        <svg class="mx-auto w-20 h-28 opacity-40 mb-2" viewBox="0 0 60 80" fill="none">
+          <path d="M45 5 C42 10 36 20 30 30 C24 40 18 52 14 65 C16 61 20 55 26 48 C22 55 19 62 16 70 C20 65 26 56 32 48 C28 54 25 59 22 64 C28 56 36 42 42 30 C46 22 48 12 45 5Z" fill="#c9b99a" stroke="#b0a590" stroke-width="0.6" opacity="0.5"/>
+          <path d="M45 5 C38 18 28 38 16 70" stroke="#b0a590" stroke-width="0.7"/>
+          <path d="M40 16 L32 26 M36 26 L28 36 M32 38 L24 50 M28 50 L22 60" stroke="#c0b5a0" stroke-width="0.4"/>
+        </svg>
+      </div>
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-light tracking-wide mb-6 text-gray-800" style="font-weight: 300;">
+        Сборник стихов
+      </h1>
+      <div class="poem-divider mb-6"></div>
+      <p class="text-lg sm:text-xl text-gray-500 font-light italic mb-12 max-w-md mx-auto leading-relaxed tracking-widest uppercase font-sans" style="font-style: normal; font-size: 0.95rem;">
+        поэтический дневник
+      </p>
+      <a href="poems.html" class="btn-read inline-block px-10 py-3.5 bg-gray-800 text-white text-sm tracking-[0.2em] uppercase font-sans font-medium rounded-full hover:bg-gray-700">
+        Читать
+      </a>
+    </div>
+
+    <div class="hero-fade-bottom"></div>
+  </section>
+
+
+</body>
+</html>

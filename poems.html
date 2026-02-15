@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Катюша — Стихи</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'serif': ['Cormorant Garamond', 'Georgia', 'serif'],
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            'cream': '#faf9f7',
+            'warm-gray': '#d4d0cb',
+            'soft-gold': '#c9b99a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .decorated-bg {
+      position: relative;
+      background-color: #faf9f7;
+    }
+    .decorated-bg::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url('bg-hearts.png');
+      background-size: 400px auto;
+      background-repeat: repeat;
+      background-position: center;
+      opacity: 0.6;
+    }
+    .decorated-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .poem-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9b99a, transparent);
+      margin: 0 auto;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .poem-text {
+      line-height: 2;
+      letter-spacing: 0.015em;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #1f2937;
+    }
+    @media (min-width: 640px) {
+      .poem-text {
+        font-size: 1.65rem;
+      }
+    }
+
+    .footer-link {
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .footer-link:hover {
+      color: #8b7355;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="decorated-bg font-serif text-gray-800 antialiased">
+
+  <!-- ============ СТИХИ ============ -->
+  <main class="max-w-2xl mx-auto px-6 sm:px-8 pt-20 pb-16">
+
+    <!-- НЕАНГЕЛЫ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Неангелы</h2>
+      <div class="poem-text text-gray-800 leading-relaxed space-y-2">
+        <p>– Как жизнь идет?</p>
+        <p>– В сравненье ей сойдет страданье</p>
+        <p>– Чего в ней нет?</p>
+        <p>– Да много что, нет дома, нет уже покоя</p>
+        <p>– А что присутствует?</p>
+        <p>– Есть мука, есть времена запоя</p>
+        <p>– А ангелы?</p>
+        <p>– А что они? Они давно покинули людей</p>
+        <p>– Но от чего же?</p>
+        <p>– Их бесит холод наших январей</p>
+        <p>– Но как же, они бессмертны, им должно быть нипочем</p>
+        <p>– И что? Ты думаешь, они не так слабы?</p>
+        <p>– А если же мы их пошлем, они не смогут нам помочь?</p>
+        <p>– Не знаю, сам иди спроси, они ведь нам и не враги</p>
+        <p>– Ты что, как можем? Они спасают наши души, они стоят около тюрем, что ж отвлекать, похоже...</p>
+        <p>– Слушай, есть дело...А в прочем, уже совсем стемнело...Давай продолжим завтра, хотя мне так безумно нужно к ним, покурим с ними, поглядим. Ты, товарищ, не со мной?</p>
+        <p>– Ты прям герой, собрался к ним? Уже? Ведь ты же молодой!</p>
+        <p>– И что? Ты думаешь, мне дело есть до ваших замыслов бредовых? Мне с ними путь судьбой намечен</p>
+        <p>– И что же ты, с беспечным ангелом решил вот так вот взять и улететь?</p>
+        <p>– Ну да, а что уже терять? Жизнь я прожил, пора бы мне Верховных дней урок познать.</p>
+        <p>– Ты странен, Бог тебе судья</p>
+        <p>– Конечно, это ведь известно все. Он, Бог, каждому судья. Но ты запомни вот еще, не только суд он мне назначил, я буду жить в святом дворце, и радость вот в чем, – не во тьме!</p>
+        <p>– Ты странен, это точно, так плюс к тому глупён и скучен.</p>
+        <p>– Так от чего же? Еще вчера ты доверял мне.</p>
+        <p>– Сегодня я свой пыл унял, и понял все до мелочей. Ты страшен мне, как тысячи болезненных смертей.</p>
+        <p>– Боятся Вам меня не надо, мой доблестный Олег. Надеюсь, Вы мне все сказали, пришло уж время нам проститься. Ты помни, я с тобой. И поболтать, и рассуждать я полностью готов всегда. Ты только подожди немного, и скоро встретимся с тобой. Надеюсь, помнишь, что ты обещал мне на тверской.</p>
+        <p>– Я помню, ты не забывай, что тоже пару обещаний невзначай, ты бросил в след мне.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- ПОМНЮ ЛИ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Помню ли</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Я помню серые глаза, глядящие мне вслед.</p>
+        <p>Не помню я ни цвет волос, ни запаха от тела.</p>
+        <p>Я помню только взгляд, тянущийся за мной по жизни,</p>
+        <p>Он был дороже тысячи монет.</p>
+        <br>
+        <p>Не помню я ни имени, ни роста,</p>
+        <p>А только взгляд, дарующий надежду на покой,</p>
+        <p class="ml-4">что не одна на этом свете</p>
+        <br>
+        <p>Когда-то вспомню и слова,</p>
+        <p class="ml-4">а может даже очертания силуэта,</p>
+        <p>Но никогда я не забуду взгляд,</p>
+        <p class="ml-4">что был со мной от ночи до рассвета.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- *** (Влюбиться в меня) -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">***</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Влюбиться в меня, означает влюбиться в поэта.</p>
+        <p>Строки четкие пролетают в окне силуэтом,</p>
+        <p>Ты лови их, как каждое слово мое</p>
+        <p>Из уст прозвучавшее громко</p>
+        <p>Кричит имя твое о беспечной любви.</p>
+        <br>
+        <p>Я ушла — нежность где-то забыла.</p>
+        <p>Двери сердца закрылись случайно и глухо,</p>
+        <p>А ты бродишь, листаешь страницы так глупо.</p>
+        <p>Честно скажу, он, ища в них меня, пустоту лишь находит.</p>
+        <br>
+        <p>А где-то там я каждое утро вижу,</p>
+        <p class="ml-4">как солнце заходит и всходит,</p>
+        <p>И сердце теплом согревается вмиг.</p>
+        <p>Вспоминая его, приходит и лучик,</p>
+        <p class="ml-4">светит радостью, дарит покой.</p>
+        <p>Без изменений остается одно –</p>
+        <p class="ml-4">любовь, но только со мной.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- *** (Ах, эти птицы) -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">***</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Ах, эти птицы в голубом,</p>
+        <p>В небе кружатся и я вспоминаю лишь о нем.</p>
+        <p>И, конечно, о свадьбе нашей.</p>
+        <p>Как он кружил меня на выпускном</p>
+        <p>В платье моем расшитом, прекрасном.</p>
+        <br>
+        <p>Как же все было у нас хорошо!</p>
+        <p>И как же теперь ужасно...</p>
+        <p>Я что делать с этим — не знаю!</p>
+        <p>Как мне быть, подскажите, люди,</p>
+        <p>Ведь я еще совсем молодая</p>
+        <p>Во многом толка не вижу, не знаю,</p>
+        <p>Но я бы хотела забыть его руки,</p>
+        <p>При том ни за что не терпеть с ним разлуки.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- МОЕ ПРИЗВАНИЕ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Мое призвание</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Вот не люблю я снег ни в мае, ни в апреле,</p>
+        <p>До этого все солнечно и ярко было,</p>
+        <p>Но в миг промерзли наши верные качели,</p>
+        <p>И мое сердце быстро так остыло.</p>
+        <br>
+        <p>Я чувство светлое и нежное уж позабыла,</p>
+        <p>Ты не являлся мне во сне,</p>
+        <p>И лишь чуть-чуть подумав о тебе</p>
+        <p>Я быстро и таинственно простыла.</p>
+        <br>
+        <p>И снег — он вовсе мне не друг!</p>
+        <p>Погода просто лечь и умереть.</p>
+        <p>Зачем заставил посмотреть</p>
+        <p>На невесомо падающие хлопья в небе?</p>
+        <br>
+        <p>Они напомнили мне о тебе.</p>
+        <p>Ты думаешь, я рада? Как бы не так</p>
+        <p>Меня давно не восхищала эта мерзкая прохлада</p>
+        <p>Мне сильно захотелось все забыть</p>
+        <p>Все мелочи и все твои признания,</p>
+        <p>Но думать о тебе, похоже, есть мое призвание</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- ПРО КОТИКОВ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Про котиков</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Мартовские котики бегают по лужам,</p>
+        <p>Давно их не пугала ледяная стужа.</p>
+        <p>Влюбленные хотели бы жить вместе,</p>
+        <p>Но рядом быть им оставалось всего дней двести.</p>
+        <br>
+        <p>За это время, уж поверь, им не найдется места,</p>
+        <p>Одна из них стала чужой — она теперь невеста,</p>
+        <p>Но не мартовского котика, а кота с подвала</p>
+        <p>Тот грубый и увялый, с ним она ослабевала.</p>
+        <br>
+        <p>И он решился на побег!</p>
+        <p>Но не один, а со своей любимой,</p>
+        <p class="ml-4">чтобы остаться с ней навек.</p>
+        <p>Отвергла ли она его — не знаю.</p>
+        <p>Увидим, когда придет письмо в ответ.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- ГЛАЗА -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Глаза</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>В глаза твои я посмотрю,</p>
+        <p>Они прекрасны, как цветы,</p>
+        <p>Собранные поздним летом.</p>
+        <br>
+        <p>Ты смотришь на меня своим бездонным чудом</p>
+        <p>И кажется, что всё кругом</p>
+        <p>Давно цветет и радует мгновеньем,</p>
+        <p>Но все не так, ведь каждый день мечтаний о тебе</p>
+        <p>Становится в моей душе мученьем.</p>
+        <br>
+        <p>И лишь твои глаза безумные, игривые</p>
+        <p>Спасали каждый раз, когда я погибала вновь.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- УСЛЫШАТЬ БЫ ОТ НЕГО... -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Услышать бы от него&hellip;</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Твою любовь не удалось мне сохранить.</p>
+        <p>Ты мной жила, а я любил другую.</p>
+        <p>Ты быть со мной хотела и в радостях,</p>
+        <p class="ml-4">и в серых днях печали,</p>
+        <p>А я тебя в упор не замечал,</p>
+        <p>Занимался своими лишь делами.</p>
+        <br>
+        <p>Мы не были близки с тобой,</p>
+        <p>Твоя любовь годами длилась.</p>
+        <p>И вот теперь она случилась</p>
+        <p class="ml-4">и в глубине моей души.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- ОСТАНЬСЯ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Останься</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Кому и зачем все эти стихи?</p>
+        <p>Ведь я обещала — «теперь без любви»,</p>
+        <p>Но слово свое я опять не сдержала</p>
+        <p>И снова пишу за строчкой строка.</p>
+        <br>
+        <p>Как же жаль не прочесть их никому, никогда</p>
+        <p>Тот, кто был нужен, с другой на века.</p>
+        <p>А тот, кто был верен, пропал навсегда.</p>
+        <br>
+        <p>Не уходи хотя бы ты,</p>
+        <p class="ml-4">оставайся со мною в тумане,</p>
+        <p>Сядь рядом и вглядись в глубину моих глаз.</p>
+        <p>Знаю, что мысли твои утонули в обмане</p>
+        <p>Знаю, что любишь. Знаю, что не меня.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- ФРАГМЕНТЫ СЧАСТЬЯ -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">Фрагменты счастья</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Мы с ним сидели на кухне молча,</p>
+        <p>Не было ни звука, ни шороха вовсе.</p>
+        <p>Я с этой любовью однажды покончу,</p>
+        <p>Но только если тебя позабуду.</p>
+        <br>
+        <p>Я знаю, лишь пройдет пару лет спустя.</p>
+        <p>Ты меня еще помнишь?</p>
+        <p>Вряд ли&hellip;</p>
+        <p>А вот я вспоминаю всегда.</p>
+      </div>
+    </article>
+
+    <div class="poem-divider mb-20 fade-in"></div>
+
+    <!-- *** (Стало в порядке вещей) -->
+    <article class="fade-in mb-20">
+      <h2 class="text-3xl sm:text-4xl font-semibold text-center mb-10 tracking-wide">***</h2>
+      <div class="poem-text text-gray-800 text-center leading-loose">
+        <p>Стало в порядке вещей:</p>
+        <p>Слезы в ночи на подушке моей</p>
+        <p>Ты даришь ей всего мира цветы</p>
+        <p>А я как и прежде слагаю стихи</p>
+        <br>
+        <p>Ты думаешь, я их пишу от души?</p>
+        <p>Хм, нет</p>
+        <p>Чувство мое давно уже спит</p>
+        <p class="ml-4">и сердце все чаще и чаще молчит</p>
+      </div>
+    </article>
+
+    <!-- Финальная декоративная звёздочка -->
+    <div class="flex justify-center mt-10 mb-10 fade-in">
+      <svg class="w-8 h-8 text-soft-gold opacity-40" viewBox="0 0 20 20">
+        <path d="M10 0 L12.35 6.53 L19.51 7.64 L14.13 12.47 L15.39 19.51 L10 16.18 L4.61 19.51 L5.87 12.47 L0.49 7.64 L7.65 6.53Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="border-t border-gray-200 bg-white/80 backdrop-blur-sm relative z-10">
+    <div class="max-w-4xl mx-auto px-6 py-12 sm:py-16">
+      <h3 class="text-2xl sm:text-3xl font-semibold text-center mb-8 tracking-wide">Обратная связь</h3>
+      <div class="poem-divider mb-10"></div>
+
+      <div class="flex items-center justify-center text-gray-600 font-sans text-sm sm:text-base">
+        <a href="tel:+79612412582" class="footer-link group">
+          <svg class="w-5 h-5 opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+          </svg>
+          <span>+7 (961) 241-25-82</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============ СКРИПТ: Fade-in анимации ============ -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
